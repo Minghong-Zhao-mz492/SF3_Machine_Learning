@@ -19,6 +19,26 @@ Both policies below used a 40-step optimisation horizon (4 seconds). Lower loss 
 
 The figure shows a longer evaluation of both policies. Blue indicates the controller fitted on the learned dynamics. Orange indicates the controller fitted on the simulator. The `true` label in the logs refers to this simulator. The experiment used simulated trajectories throughout.
 
+## When does the gap appear?
+
+**The first second accounts for 98.2% of the ten-second cost gap.** On this near-upright start, the model-trained controller costs less on the first step. The second step reverses the ordering. By four seconds the cumulative gap has almost reached its final value.
+
+[![Step costs in the first 1.5 seconds and the cumulative difference over ten seconds](SF3_week_3_4/sf3_week3_task33_model_policy/policy_gap.png)](SF3_week_3_4/sf3_week3_task33_model_policy/policy_gap.ipynb)
+
+[Walk through the calculation](SF3_week_3_4/sf3_week3_task33_model_policy/policy_gap.ipynb) · [Python](SF3_week_3_4/sf3_week3_task33_model_policy/policy_gap.py) · [Tests](SF3_week_3_4/sf3_week3_task33_model_policy/test_policy_gap.py) · [Original policy experiment](SF3_week_3_4/SF3_week3_task33_model_based_policy.ipynb)
+
+The [trajectory log](SF3_week_3_4/sf3_week3_task33_model_policy/logs/task33_true_eval_model_vs_true_policy.csv) records state loss. Adding the cost of the applied force recovers the four simulator means in the [summary](SF3_week_3_4/sf3_week3_task33_model_policy/logs/task33_model_vs_true_policy_eval.csv) to within 1e-12. The percentage compares signed cumulative differences for one start. The original search used simulator feedback to select the horizon.
+
+This later, AI-assisted analysis reads the archived CSVs without retraining a controller. From the repository root, run the calculation and its eight checks with standard Python 3.
+
+```sh
+cd SF3_week_3_4/sf3_week3_task33_model_policy
+python policy_gap.py
+python -m unittest test_policy_gap
+```
+
+To regenerate the figure, run `python policy_gap.py --plot policy_gap.png` in the same folder with Matplotlib installed. The saved chart used Matplotlib 3.10.9.
+
 ## Reading guide
 
 | Question | Where to look |
@@ -181,7 +201,7 @@ The project mainly uses Python and Jupyter notebooks.
 
 Where possible, generated data, train/validation/test split indices, fitted parameters, and figures are saved. This is important because random splitting, refitting, or inconsistent angle remapping can otherwise lead to different plots.
 
-AI assistance supported plot layout, figure formatting and report formatting. The numerical results above come from the project’s saved runs.
+AI assistance supported plot layout, figure formatting and report formatting. The original numerical results come from the project’s saved runs. The later analysis above derives the timing of the cost gap from those runs.
 
 ## References
 
