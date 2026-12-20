@@ -26,7 +26,7 @@ This target is useful because it removes the near-identity part of the short-tim
 
 ## Repository Structure
 
-The repository is organised into two main folders:
+The repository is organised into three main folders:
 
 ```text
 SF3_Machine_Learning/
@@ -45,15 +45,18 @@ SF3_Machine_Learning/
 │   ├── sf3_w2_task2_2_jax_hyperparams.ipynb
 │   └── sf3_w2_task2_3_sincos_features.ipynb
 │
-└── SF3_pretraining/
-    ├── notebooks/
-    ├── figures/
-    └── experiment_log.md
+├── SF3_pretraining/
+│   ├── notebooks/
+│   ├── figures/
+│   └── experiment_log.md
+└── SF3_week_3_4/
 ```
 
 The folder `SF3 Machine Learning/` contains the main project work. It includes the project handout, the supplied `cartpole.py` simulator, generated data, report figures, and the main notebooks for Week 1 and Week 2 tasks.
 
 The folder `SF3_pretraining/` contains preparatory toy experiments used before starting the main project tasks. These experiments cover basic regression, train/validation/test splitting, regularisation, Gaussian basis functions, PyTorch/JAX usage, and rollout-error behaviour. They are not part of the final model pipeline, but they document the learning process that supported the main project work.
+
+The folder `SF3_week_3_4/` contains later notebooks covering the Week 1–2 review, action-conditioned dynamics, policy search and Week 4 extensions, together with saved figures and logs. These are existing artifacts; their presence does not by itself verify a fresh run.
 
 ## Workflow
 
@@ -153,7 +156,7 @@ The report uses figures generated from the project code. Figures are stored in t
 
 ## Plan for Control
 
-The next stage is control. The planned workflow is:
+At the interim stage, the next stage was control. The planned workflow was:
 
 1. add force/action as an input to the learned dynamics model;
 2. collect random-action one-step data;
